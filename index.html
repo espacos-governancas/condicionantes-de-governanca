@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Condicionantes de Governança Regional - Bahia</title>
+
+    <style>
+        /* Popup de sucesso */
+#popupOverlay {
+    display: none; /* escondido inicialmente */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+#popup {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 300px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+#popup img {
+    width: 80px;
+    margin-bottom: 10px;
+}
+
+#popup button {
+    margin-top: 10px;
+    padding: 5px 10px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #f8f9fa;
+            --text-color: #343a40;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+  background: linear-gradient(to bottom, #a8cfff, #003b8e);
+  min-height: 100vh;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+
+/* --- Novo CSS para o cabeçalho com logos --- */
+.header-logos {
+    display: flex;
+    justify-content:space-between; /* Espaça os logos nas laterais */
+    align-items: center;
+    padding-bottom: 20px;
+    margin-bottom: 30px; /* Adiciona espaço antes do título H1 */
+}
+
+.header-logos img {
+    max-height: 100px; /* Define o tamanho máximo das imagens */
+    width: auto;
+}
+
+        form {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px;
+            background-color: #ffffff;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        /* Adicione esta regra ao seu CSS dentro da tag <style> */
+h1 {
+    text-align: center; /* ESTA É A MUDANÇA */
+}
+
+/* Se você quiser que o h2 permaneça alinhado à esquerda,
+   mude o bloco anterior (h1, h2) para isso: */
+h1 {
+    text-align: center; /* Apenas o H1 centraliza */
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-top: 20px;
+}
+h2 { /* O h2 fica como estava */
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-top: 20px;
+    font-size: 1.5em;
+    font-family: 'Arial';
+}
+
+        h2 {
+            font-size: 1.5em;
+            font-family: 'Arial';
+        }
+
+        .instruction {
+            padding: 15px;
+            background-color: var(--secondary-color);
+            border-left: 5px solid var(--primary-color);
+            margin-bottom: 30px;
+            font-style: normal;
+            font-family: 'Arial';
+        }
+
+        fieldset {
+            border: 1px solid #ced4da;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: var(--border-radius);
+            transition: box-shadow 0.3s ease;
+        }
+
+        fieldset:hover {
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.1);
+        }
+
+        legend {
+            font-size: 1.2em;
+            font-weight: bold;
+            font-family: 'Arial';
+            color: var(--primary-color);
+            padding: 0 10px;
+        }
+        
+        /* Estilos genéricos para inputs e selects */
+        .input-item {
+            margin-bottom: 15px;
+        }
+        .input-item label {
+            display: block;
+            font-weight: 500;
+            font-family: 'Arial';
+        }
+        .input-item input, .input-item select { /* Aplicado a inputs e selects */
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        .input-item input:focus, .input-item select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        /* Estilo específico para o SELECT dos scores */
+        .score-select {
+            width: 100px; 
+            padding: 8px;
+            text-align: center;
+            appearance: none; 
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007bff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13.2-6.5h-258a17.6%2017.6%200%200%200-13.2%206.5%2017.6%2017.6%200%200%200%200%2025.2l128.9%20128.9c6.8%206.8%2017.7%206.8%2024.5%200l128.9-128.9a17.6%2017.6%200%200%200%200-25.2z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 10px;
+            cursor: pointer;
+        }
+
+
+        .condicionante-item, .pergunta-aberta-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            border-bottom: 1px dotted #e9ecef;
+        }
+        
+        .condicionante-item {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .condicionante-item label {
+            flex-grow: 1;
+            margin-right: 20px;
+            font-weight: 500;
+            font-family: 'Arial';
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            resize: vertical;
+        }
+        
+        button[type="submit"] {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.1em;
+            
+            margin-top: 20px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            width: 100%;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* Código sugerido para melhorar a experiência em celulares */
+@media (max-width: 600px) {
+    /* Muda o layout da pergunta de linha para coluna */
+    .condicionante-item {
+        flex-direction: column; /* Coloca o rótulo e o select um abaixo do outro */
+        align-items: flex-start; /* Alinha o texto do rótulo à esquerda */
+    }
+
+    /* Garante que o rótulo ocupe a largura total */
+    .condicionante-item label {
+        margin-right: 0;
+        margin-bottom: 5px; /* Adiciona um pequeno espaço entre o rótulo e o select */
+        width: 100%;
+    }
+}
+/* Adicione este bloco no final do seu CSS, 
+  dentro da tag <style> 
+*/
+
+@media (max-width: 350px) {
+
+    /* 1. Reduz o padding do formulário em telas pequenas */
+    form {
+        padding: 20px; 
+    }
+
+    /* 2. Faz os logos se empilharem e centralizarem */
+    .header-logos {
+        flex-direction: column; /* Empilha os logos */
+        align-items: center;    /* Centraliza */
+        gap: 20px;               /* Adiciona espaço entre eles */
+    }
+
+    /* 3. Faz o select ocupar 100% da largura (igual ao label) */
+    .score-select {
+        width: 100%; /* Antes estava 100px, agora ocupa o espaço todo */
+    }
+
+    /* O seu .condicionante-item aqui está perfeito, mas se você não o tivesse,
+       ele estaria aqui. Como você já tem, o CSS acima vai
+       APENAS complementar sua media query existente. */
+}
+.justificado {
+    text-align: justify;
+}
+    </style>
+</head>
+<body>
+
+<form id="governancaForm" action="/processar_formulario" method="post">
+    <div class="header-logos">
+        <img src="logo3.jpg" alt="Logos ISC 30 Anos" class="logo-left">
+        <img src="logo4.jpg" alt="Logo Governo do Estado da Bahia e SESAB" class="logo-right" width="50">
+    </div>
+    <h1>Condicionantes de Governança Regional</h1>
+    <p class="justificado">Este formulário tem como objetivo identificar e hierarquizar os principais condicionantes de governança nas regiões de saúde do estado da Bahia. Faz parte do Projeto de Cooperação Técnica entre o Instituto de Saúde Coletiva – ISC e a Secretaria de Saúde do Estado da Bahia- SESAB que objetiva fortalecer o Sistema de Governança Regional no âmbito do Sistema Único de Saúde (SUS).</p>
+    <fieldset>
+        <legend>Dados de Localização</legend>
+        <div class="input-item">
+            <label for="municipio">Município (Digite para filtrar):</label>
+            <input 
+                type="text" 
+                id="municipio" 
+                name="municipio" 
+                list="lista_municipios" 
+                required
+                placeholder="Comece a digitar o nome do município..."
+            >
+            <datalist id="lista_municipios"></datalist>
+        </div>
+        <div class="input-item">
+            <label for="regiao_saude">Região de Saúde (Digite para filtrar):</label>
+            <input 
+                type="text" 
+                id="regiao_saude" 
+                name="regiao_saude" 
+                list="lista_regioes" 
+                required
+                placeholder="Comece a digitar o nome da região..."
+            >
+            <datalist id="lista_regioes"></datalist>
+        </div>
+    </fieldset>
+    <div class="instruction">
+        <p style="font-size: 16px; color: #333; text-align: justify;">
+ Por gentileza, antes de começar a preencher observe os 24 condicionantes do formulário e, com base na realidade e experiência na sua região, atribua um número que varia <strong>de 24 (mais importante) a 1 (menos importante)</strong> para cada condicionante. Por exemplo, para o condicionante mais importante se coloca o 24, para o segundo mais importante, 23, para o terceiro, 22, e assim sucessivamente até chegar ao menos importante que corresponde ao número 01. <strong>Não haverá repetição do número escolhido.</strong>
+ <p style="margin-bottom: 0px;">
+    Ao final há três questões abertas, que são opcionais.
+</p>
+
+</p>
+
+    </div>
+
+    <section id="secao-hierarquizacao">
+        <h2>Hierarquização dos Condicionantes</h2>
+
+        <fieldset>
+            <legend>A. Espaços de governança</legend>
+            <div class="condicionante-item">
+                <label for="c1">1. Disponibilidade de espaços para negociação e decisão</label>
+                <select id="c1" name="condicionante_1" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c2">2. Documentos claros e flexíveis (Portarias, Resoluções...)</label>
+                <select id="c2" name="condicionante_2" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c3">3. Abrangência regional da governança</label>
+                <select id="c3" name="condicionante_3" required class="score-select"></select>
+            </div>
+        </fieldset>
+        
+        <fieldset>
+            <legend>B. Condicionantes técnicos e naturais da Região</legend>
+            <div class="condicionante-item">
+                <label for="c4">4. Disponibilidade de recursos financeiros para execução de políticas</label>
+                <select id="c4" name="condicionante_4" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c5">5. Disponibilidade e qualificação da equipe técnica para a gestão de saúde</label>
+                <select id="c5" name="condicionante_5" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c6">6. Disponibilidade de serviços de saúde na região (hospitais, clínicas, laboratórios, leitos...)</label>
+                <select id="c6" name="condicionante_6" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c7">7. Características geográficas das regiões (localização, distância, clima)</label>
+                <select id="c7" name="condicionante_7" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c8">8. Redes de comunicação e infraestrutura de transportes</label>
+                <select id="c8" name="condicionante_8" required class="score-select"></select>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>C. Atores/instâncias envolvidos</legend>
+            <div class="condicionante-item">
+                <label for="c9">9. Composição dos atores nos espaços de governança</label>
+                <select id="c9" name="condicionante_9" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c10">10. Autonomia política e administrativa para participar e opinar</label>
+                <select id="c10" name="condicionante_10" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c11">11. Capacidade de influenciar nas negociações e nas tomadas de decisões</label>
+                <select id="c11" name="condicionante_11" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c12">12. Integração entre os atores na governança</label>
+                <select id="c12" name="condicionante_12" required class="score-select"></select>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>D. Mecanismos de funcionamento</legend>
+            <div class="condicionante-item">
+                <label for="c13">13. Formas de mobilização adotadas para convocação de reuniões</label>
+                <select id="c13" name="condicionante_13" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c14">14. Local e horário disponíveis para reuniões</label>
+                <select id="c14" name="condicionante_14" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c15">15. Forma de definição de pautas da reuniões</label>
+                <select id="c15" name="condicionante_15" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c16">16. Procedimentos de registro das decisões tomadas nas reuniões</label>
+                <select id="c16" name="condicionante_16" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c17">17. Divulgação das decisões junto aos espaços de governança e junto a sociedade local e regional</label>
+                <select id="c17" name="condicionante_17" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c18">18. Efetivação prática das ações negociadas e decididas</label>
+                <select id="c18" name="condicionante_18" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c19">19. Monitoramento e avaliação das ações</label>
+                <select id="c19" name="condicionante_19" required class="score-select"></select>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>E. Processos e fluxos decisórios</legend>
+            <div class="condicionante-item">
+                <label for="c20">20. Articulação com os demais espaços de governança (CIR, CIB, Fóruns, Consórcio)</label>
+                <select id="c20" name="condicionante_20" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c21">21. Articulação com os setores da sociedade local e regional (educação, lazer, judiciário, empresarial, cultural)</label>
+                <select id="c21" name="condicionante_21" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c22">22. Participação e controle social</label>
+                <select id="c22" name="condicionante_22" required class="score-select"></select>
+            </div>
+            <div class="condicionante-item">
+                <label for="c23">23. Coordenação da SESAB em relação aos espaços de governança</label>
+                <select id="c23" name="condicionante_23" required class="score-select"></select>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>F. Funções relacionadas à condução da política de saúde</legend>
+            <div class="condicionante-item">
+                <label for="c24">24. Clareza das atribuições dos espaços de governança presentes nos documentos oficiais</label>
+                <select id="c24" name="condicionante_24" required class="score-select"></select>
+            </div>
+        </fieldset>
+        
+        <div id="validation-summary" style="display: none;"></div>
+
+    </section>
+
+    <hr>
+
+    <section id="secao-aberta">
+        <h2>Perguntas Abertas (Respostas não obrigatórias)</h2>
+
+        <div class="pergunta-aberta-item">
+            <label for="facilidades">G. Quais as <strong>facilidades</strong> para a governança regional?</label>
+            <textarea id="facilidades" name="facilidades"></textarea>
+        </div>
+
+        <div class="pergunta-aberta-item">
+            <label for="dificuldades">H. Quais as principais <strong>dificuldades</strong> para a governança regional?</label>
+            <textarea id="dificuldades" name="dificuldades"></textarea>
+        </div>
+
+        <div class="pergunta-aberta-item">
+            <label for="sugestoes">I. Quais as <strong>sugestões</strong> para aprimorar e melhorar a governança regional?</label>
+            <textarea id="sugestoes" name="sugestoes"></textarea>
+        </div>
+    </section>
+
+<p id="mensagemAviso" style="font-size: 14px; color: #555; text-align: center; margin-bottom: 0px;">
+  ⚠️ Por favor, aguarde a mensagem de confirmação de envio antes de sair da página.
+</p>
+    
+    <button type="submit" id="submitButton">Enviar Formulário</button>
+</form>
+
+<script>
+    // ** MUITO IMPORTANTE: SUBSTITUA ESTE URL PELO URL DO SEU GOOGLE APPS SCRIPT **
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzvnqxyKLaKdfMIUL2TVCa09FLBGNw4jRlK5KYWzXsemJ8zhF6PO0BqfZXT_eWw4S9fxg/exec'; 
+
+    // =========================================================================
+    //   *** INSERIR SUAS LISTAS COMPLETAS AQUI ***
+    // =========================================================================
+    const MUNICIPIOS_DA_BAHIA = [
+        "Abaíra", "Abaré", "Acajutiba", "Adustina", "Água Fria", "Aiquara", "Alagoinhas", "Alcobaça", 
+    "Almadina", "Amargosa", "Amélia Rodrigues", "América Dourada", "Anagé", "Andaraí", "Andorinha", 
+    "Angical", "Anguera", "Antas", "Antônio Cardoso", "Antônio Gonçalves", "Aporá", "Apuarema", 
+    "Araçás", "Aracatu", "Araci", "Aramari", "Arataca", "Aratuípe", "Aurelino Leal", "Baianópolis", 
+    "Baixa Grande", "Banzaê", "Barra", "Barra da Estiva", "Barra do Choça", "Barra do Mendes", 
+    "Barra do Rocha", "Barreiras", "Barro Alto", "Barro Preto", "Barrocas", "Belmonte", 
+    "Belo Campo", "Biritinga", "Boa Nova", "Boa Vista do Tupim", "Bom Jesus da Lapa", 
+    "Bom Jesus da Serra", "Boninal", "Bonito", "Boquira", "Botuporã", "Brejões", "Brejolândia", 
+    "Brotas de Macaúbas", "Brumado", "Buerarema", "Buritirama", "Caatiba", "Cabaceiras do Paraguaçu", 
+    "Cachoeira", "Caculé", "Caém", "Caetanos", "Caetité", "Cafarnaum", "Cairu", "Caldeirão Grande", 
+    "Camacan", "Camaçari", "Camamu", "Campo Alegre de Lourdes", "Campo Formoso", "Canápolis", 
+    "Canarana", "Canavieiras", "Candeal", "Candeias", "Candiba", "Cândido Sales", "Cansanção", 
+    "Canudos", "Capela do Alto Alegre", "Capim Grosso", "Caraíbas", "Caravelas", "Cardeal da Silva", 
+    "Carinhanha", "Casa Nova", "Castro Alves", "Catolândia", "Catu", "Caturama", "Central", 
+    "Chorrochó", "Cícero Dantas", "Cipó", "Coaraci", "Cocos", "Conceição da Feira", "Conceição do Almeida", 
+    "Conceição do Coité", "Conceição do Jacuípe", "Conde", "Condeúba", "Contendas do Sincorá", 
+    "Coração de Maria", "Cordeiros", "Coribe", "Coronel João Sá", "Correntina", "Cotegipe", 
+    "Cravolândia", "Crisópolis", "Cristópolis", "Cruz das Almas", "Curaçá", "Dário Meira", 
+    "Dias D'Ávila", "Dom Basílio", "Dom Macedo Costa", "Elísio Medrado", "Encruzilhada", 
+    "Entre Rios", "Érico Cardoso", "Esplanada", "Euclides da Cunha", "Eunápolis", "Fátima", 
+    "Feira da Mata", "Feira de Santana", "Filadélfia", "Firmino Alves", "Floresta Azul", 
+    "Formosa do Rio Preto", "Gandu", "Gavião", "Gentil do Ouro", "Glória", "Gongogi", 
+    "Governador Mangabeira", "Guajeru", "Guanambi", "Guaratinga", "Heliópolis", "Iaçu", "Ibiassucê", 
+    "Ibicaraí", "Ibicoara", "Ibicuí", "Ibipeba", "Ibipitanga", "Ibiquera", "Ibirapitanga", 
+    "Ibirapuã", "Ibirataia", "Ibitiara", "Ibititá", "Ibotirama", "Ichu", "Igaporã", "Igrapiúna", 
+    "Iguaí", "Ilhéus", "Inhambupe", "Ipecaetá", "Ipiaú", "Ipirá", "Ipupiara", "Irajuba", 
+    "Iramaia", "Iraquara", "Irará", "Irecê", "Itabela", "Itaberaba", "Itabuna", "Itacaré", 
+    "Itaeté", "Itagi", "Itagibá", "Itagimirim", "Itaguaçú da Bahia", "Itaju do Colônia", 
+    "Itajuípe", "Itamaraju", "Itamari", "Itambé", "Itanagra", "Itanhém", "Itaparica", "Itapé", 
+    "Itapebi", "Itapetinga", "Itapicuru", "Itapitanga", "Itaquara", "Itarantim", "Itatim", 
+    "Itiruçu", "Itiúba", "Itororó", "Ituaçu", "Ituberá", "Iuiú", "Jaborandi", "Jacaraci", 
+    "Jacobina", "Jaguaquara", "Jaguarari", "Jaguaripe", "Jandaíra", "Jequié", "Jeremoabo", 
+    "Jiquiriçá", "Jitaúna", "João Dourado", "Juazeiro", "Jucuruçu", "Jussara", "Jussari", 
+    "Jussiape", "Lafayette Coutinho", "Lagoa Real", "Laje", "Lajedão", "Lajedinho", 
+    "Lajedo do Tabocal", "Lamarão", "Lapão", "Lauro de Freitas", "Lençóis", "Licínio de Almeida", 
+    "Livramento de Nossa Senhora", "Luís Eduardo Magalhães", "Macajuba", "Macarani", "Macaúbas", 
+    "Macururé", "Madre de Deus", "Maetinga", "Maiquinique", "Mairi", "Malhada", 
+    "Malhada de Pedras", "Manoel Vitorino", "Mansidão", "Maracás", "Maragojipe", "Maraú", 
+    "Marcionílio Souza", "Mascote", "Mata de São João", "Matina", "Medeiros Neto", "Miguel Calmon", 
+    "Milagres", "Mirangaba", "Mirante", "Monte Santo", "Morpará", "Morro do Chapéu", "Mortugaba", 
+    "Mucugê", "Mucuri", "Mulungu do Morro", "Mundo Novo", "Muniz Ferreira", "Muquém de São Francisco", 
+    "Muritiba", "Mutuípe", "Nazaré", "Nilo Peçanha", "Nordestina", "Nova Canaã", "Nova Fátima", 
+    "Nova Ibiá", "Nova Itarana", "Nova Redenção", "Nova Soure", "Nova Viçosa", "Novo Horizonte", 
+    "Novo Triunfo", "Olindina", "Oliveira dos Brejinhos", "Ouriçangas", "Ourolândia", 
+    "Palmas de Monte Alto", "Palmeiras", "Paramirim", "Paratinga", "Paripiranga", "Pau Brasil", 
+    "Paulo Afonso", "Pé de Serra", "Pedrão", "Pedro Alexandre", "Piatã", "Pilão Arcado", "Pindaí", 
+    "Pindobaçu", "Pintadas", "Piraí do Norte", "Piripá", "Piritiba", "Planaltino", "Planalto", 
+    "Poções", "Pojuca", "Ponto Novo", "Porto Seguro", "Potiraguá", "Prado", "Presidente Dutra", 
+    "Presidente Jânio Quadros", "Presidente Tancredo Neves", "Queimadas", "Quijingue", 
+    "Quixabeira", "Rafael Jambeiro", "Remanso", "Retirolândia", "Riachão das Neves", 
+    "Riachão do Jacuípe", "Riacho de Santana", "Ribeira do Amparo", "Ribeira do Pombal", 
+    "Ribeirão do Largo", "Rio de Contas", "Rio do Antônio", "Rio do Pires", "Rio Real", 
+    "Rodelas", "Ruy Barbosa", "Salinas da Margarida", "Salvador", "Santa Bárbara", 
+    "Santa Brígida", "Santa Cruz Cabrália", "Santa Cruz da Vitória", "Santa Inês", "Santa Luzia", 
+    "Santa Maria da Vitória", "Santa Rita de Cássia", "Santa Teresinha", "Santaluz", "Santana", 
+    "Santanópolis", "Santo Amaro", "Santo Antônio de Jesus", "Santo Estêvão", "São Desidério", 
+    "São Domingos", "São Felipe", "São Félix", "São Félix do Coribe", "São Francisco do Conde", 
+    "São Gabriel", "São Gonçalo dos Campos", "São José da Vitória", "São José do Jacuípe", 
+    "São Miguel das Matas", "São Sebastião do Passé", "Sapeaçu", "Sátiro Dias", "Saubara", 
+    "Saúde", "Seabra", "Sebastião Laranjeiras", "Senhor do Bonfim", "Sento Sé", 
+    "Serra do Ramalho", "Serra Dourada", "Serra Preta", "Serrinha", "Serrolândia", 
+    "Simões Filho", "Sítio do Mato", "Sítio do Quinto", "Sobradinho", "Souto Soares", 
+    "Tabocas do Brejo Velho", "Tanhaçu", "Tanque Novo", "Tanquinho", "Taperoá", "Tapiramutá", 
+    "Teixeira de Freitas", "Teodoro Sampaio", "Teofilândia", "Teolândia", "Terra Nova", 
+    "Tremedal", "Tucano", "Uauá", "Ubaíra", "Ubaitaba", "Ubatã", "Uibaí", "Umburanas", "Una", 
+    "Urandi", "Uruçuca", "Utinga", "Valença", "Valente", "Várzea da Roça", "Várzea do Poço", 
+    "Várzea Nova", "Varzedo", "Vera Cruz", "Vereda", "Vitória da Conquista", "Wagner", 
+    "Wanderley", "Wenceslau Guimarães", "Xique-Xique"
+        // Insira todos os seus municípios aqui
+    ].sort();
+
+    const REGIOES_DE_SAUDE = [
+        "Alagoinhas", "Barreiras", "Brumado", "Camaçari", "Cruz das Almas",
+    "Feira de Santana", "Guanambi", "Ibotirama", "Ilhéus", "Irecê",
+    "Itaberaba", "Itabuna", "Itapetinga", "Jacobina", "Jequié",
+    "Juazeiro", "Paulo Afonso", "Porto Seguro", "Ribeira do Pombal",
+    "Salvador", "Santa Maria da Vitória", "Santo Antônio de Jesus",
+    "Seabra", "Senhor do Bonfim", "Serrinha", "Teixeira de Freitas",
+    "Valença", "Vitória da Conquista" 
+        // Insira todas as suas regiões de saúde aqui
+    ].sort(); 
+    // =========================================================================
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('governancaForm');
+        const scoreSelects = document.querySelectorAll('.score-select');
+        const totalScores = 24;
+        const submitButton = document.getElementById('submitButton');
+        // Usamos os IDs dos campos INPUT para validação
+        const requiredIdentificationFields = ['municipio', 'regiao_saude']; 
+
+        
+        // --- FUNÇÃO AUXILIAR PARA POPULAR DATALISTS ---
+        function populateDatalist(datalistId, optionsArray) {
+            const datalist = document.getElementById(datalistId);
+            if (!datalist) return;
+
+            // Limpa opções antigas, se houver
+            datalist.innerHTML = ''; 
+
+            // Adiciona as opções à lista (cada opção é um item)
+            optionsArray.forEach(optionText => {
+                const option = document.createElement('option');
+                option.value = optionText;
+                datalist.appendChild(option);
+            });
+        }
+
+        
+        // --- FUNÇÕES DE LÓGICA DE SELEÇÃO DINÂMICA (Condicionantes 1-24) ---
+        function generateBaseScores() {
+            return Array.from({length: totalScores}, (_, i) => i + 1);
+        }
+
+        function initializeScoreSelects() {
+            scoreSelects.forEach(select => {
+                const defaultOption = document.createElement('option');
+                defaultOption.value = "";
+                defaultOption.textContent = "Selecione...";
+                defaultOption.disabled = true;
+                defaultOption.selected = true;
+                select.appendChild(defaultOption);
+                select.addEventListener('change', updateAvailableScores);
+            });
+            updateAvailableScores(); 
+        }
+
+        function updateAvailableScores() {
+            const usedScores = new Set();
+            scoreSelects.forEach(select => {
+                if (select.value) {
+                    usedScores.add(parseInt(select.value));
+                }
+            });
+
+            const availableScores = generateBaseScores().filter(score => !usedScores.has(score));
+
+            scoreSelects.forEach(select => {
+                const currentValue = select.value ? parseInt(select.value) : null;
+                
+                select.innerHTML = ''; 
+                const defaultOption = document.createElement('option');
+                defaultOption.value = "";
+                defaultOption.textContent = "Selecione...";
+                defaultOption.disabled = true;
+                if (!currentValue) {
+                    defaultOption.selected = true;
+                }
+                select.appendChild(defaultOption);
+
+                const optionsToDisplay = new Set([...availableScores]);
+                if (currentValue) {
+                    optionsToDisplay.add(currentValue);
+                }
+                
+                // Opções em ordem decrescente (24 para 1)
+                Array.from(optionsToDisplay).sort((a, b) => a - b).forEach(score => {
+                    const option = document.createElement('option');
+                    option.value = score;
+                    option.textContent = score;
+                    if (score === currentValue) {
+                        option.selected = true;
+                    }
+                    select.appendChild(option);
+                });
+            });
+
+            validateFormCompletion();
+        }
+
+        // --- FUNÇÃO DE VALIDAÇÃO GERAL ---
+        function validateFormCompletion() {
+            // 1. Verifica se os campos de localização (INPUTS) estão preenchidos
+            const allIdentificationFilled = requiredIdentificationFields.every(id => {
+                const element = document.getElementById(id);
+                return element && element.value.trim() !== '';
+            });
+
+            // 2. Verifica se todos os 24 scores foram selecionados
+            const allScoresAnswered = Array.from(scoreSelects).every(s => s.value);
+
+            const allAnswered = allIdentificationFilled && allScoresAnswered;
+            
+            if (allAnswered) {
+                submitButton.textContent = "Enviar Formulário";
+                submitButton.disabled = false;
+            } else {
+                let statusMessage = 'Preencha todos os campos obrigatórios.';
+                
+                if (allIdentificationFilled && !allScoresAnswered) {
+                    const answeredCount = Array.from(scoreSelects).filter(s => s.value).length;
+                    statusMessage = `Faltam ${totalScores - answeredCount} questões para hierarquizar.`;
+                } else if (!allIdentificationFilled && allScoresAnswered) {
+                    statusMessage = `Preencha o Município e a Região de Saúde.`;
+                }
+
+                submitButton.textContent = `Aguardando preenchimento: ${statusMessage}`;
+                submitButton.disabled = true;
+            }
+            return allAnswered;
+        }
+
+        // --- INICIALIZAÇÃO ---
+        
+        // 1. Popula os DATALISTS com as listas
+        populateDatalist('lista_municipios', MUNICIPIOS_DA_BAHIA);
+        populateDatalist('lista_regioes', REGIOES_DE_SAUDE);
+
+        // 2. Adiciona listeners aos novos campos de input para validação
+        requiredIdentificationFields.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.addEventListener('input', validateFormCompletion);
+            }
+        });
+
+        // 3. Inicializa os campos de score
+        initializeScoreSelects();
+
+
+        // --- FUNÇÃO DE ENVIO DE DADOS ---
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            if (!validateFormCompletion()) {
+                alert('Por favor, preencha todos os campos obrigatórios antes de enviar.');
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.textContent = 'Enviando...';
+
+            const formData = new FormData(form);
+            const data = new URLSearchParams(formData);
+
+            try {
+                const response = await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    body: data,
+                });
+                
+                const result = await response.json();
+
+                if (result.result === 'success') {
+    form.reset();
+    initializeScoreSelects(); // Reinicia a lógica de seleção
+
+    // Mostra o popup de sucesso
+    const popupOverlay = document.getElementById('popupOverlay');
+    popupOverlay.style.display = 'flex';
+
+    // Os campos de input são limpos, mas os datalists permanecem populados.
+} else {
+
+                    alert('🚨 Erro ao salvar os dados: ' + result.message + '\nVerifique se o WEB_APP_URL está correto e se a Planilha está com os cabeçalhos atualizados.');
+                }
+
+            } catch (error) {
+                alert('❌ Erro de conexão ou script: Ocorreu um problema ao enviar o formulário.');
+                console.error(error);
+            } finally {
+                submitButton.textContent = 'Enviar Formulário';
+                validateFormCompletion(); // Revalida o estado do botão
+            }
+        });
+
+    });
+    function fecharPopup() {
+    document.getElementById('popupOverlay').style.display = 'none';
+}
+
+</script>
+<!-- Popup de sucesso -->
+<div id="popupOverlay">
+  <div id="popup">
+    <img src="sucesso.png" alt="Sucesso">
+    <p>Formulário enviado com sucesso!</p>
+    <button onclick="fecharPopup()">Fechar</button>
+  </div>
+</div>
+
+</body>
+</html>
